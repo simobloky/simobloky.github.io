@@ -31,11 +31,11 @@ const FRASES = {
   diablillo: { n: 'La diablilla', g: 1.5, casa: [-6, 52], baila: 1, l: ['Yo no fui. Lo que sea, yo no fui.', '¿Hacemos una travesura? Pequeñita.'] },
   gatito: { n: 'La gatita', g: 1.8, casa: [4, 58], baila: 1, l: ['Miau. Digo… hola.', 'Tiré un vaso. Y otro. Y otro.'] },
   robot: { n: 'El robot', g: .5, casa: [-4, 58], baila: 1, l: ['BIP. ESTOY BAILANDO. BOP.', 'MI CORAZÓN ES UNA PILA. PERO ES TUYO.'] },
-  vaquero: { n: 'El vaquero', g: .7, casa: [-50, -8], l: ['Este pueblo es muy pequeño… ah, no, que ha crecido.', 'Mi caballo está estacionado.'] },
-  vikingo: { n: 'El vikingo', g: .6, casa: [64, -8], l: ['¡Al abordaje! ¿De qué? ¡De la merienda!', 'Mis cuernos no caben por la puerta.'] },
+  vaquero: { n: 'El vaquero', g: .7, casa: [-50, -8], l: ['Mi caballo está estacionado.', 'Este pueblo es muy pequeño… ah, no, que ha crecido.'] },
+  vikingo: { n: 'El vikingo', g: .6, casa: [64, -8], l: ['Mis cuernos no caben por la puerta.', '¡Al abordaje! ¿De qué? ¡De la merienda!'] },
   vampiro: { n: 'El vampiro', g: .8, casa: [60, 38], l: ['Uso protector solar factor mil.', 'Solo bebo jugo de tomate. En serio.'] },
   momia: { n: 'La momia', g: .75, casa: [76, -8], l: ['Se me acabó el papel del baño. ¿Por qué será?', 'Uuuh… me enredé.'] },
-  marciano: { n: 'La marciana', g: 1.6, casa: [-80, -6], l: ['Blip blop. Eso es «qué guapo» en marciano.', 'En mi planeta la gelatina es sólida. Qué aburrido.'] },
+  marciano: { n: 'La marciana', g: 1.6, casa: [-80, -6], l: ['En mi planeta la gelatina es sólida. Qué aburrido.', 'Blip blop. Eso es «qué guapo» en marciano.'] },
   bombero: { n: 'El bombero', g: .75, casa: [86, -6], l: ['¿Apagar un volcán? Déjame buscar un vaso.', '¡Camión listo! ¡Manguera lista! ¿Dónde es?'] },
   munecodenieve: { n: 'La muñeca de nieve', g: 1.3, casa: [30, -4], l: ['No me abraces mucho, que me derrito.', 'Aquí al lado de la torre se está fresquito.'] },
   dragon: { n: 'El dragón', g: .6, casa: [58, 62], l: ['Escupo fuego. Bueno, picante.', 'Vigilo el castillo de Simo. ¿Eres tú? Pasa.'] },
@@ -52,7 +52,14 @@ const FRASES = {
 const VOZ = {
   nina: { t: 1, 0: 'nina-1', 1: 'nina-2' }, sis: { t: 1.1, 0: 'nina-3', 1: 'nina-4' }, diablillo: { t: .94, 0: 'nina-5' }, gatito: { t: 1.14, 0: 'nina-6' },
   maestra: { t: 1, 0: 'mujer-1', 1: 'mujer-2' }, mama: { t: .94, 0: 'mujer-3', 1: 'mujer-4' }, chef: { t: 1.05, 0: 'mujer-5' }, munecodenieve: { t: 1.1, 0: 'mujer-6' },
-  papa: { t: 1, 0: 'hombre-1', 1: 'hombre-2' }, dir: { t: .93, 0: 'hombre-3', 1: 'hombre-4' }, abu: { t: .9, 0: 'hombre-5' }, pirata: { t: .86, 0: 'hombre-6' }, ninja: { t: 1.06, 0: 'hombre-7' }
+  papa: { t: 1, 0: 'hombre-1', 1: 'hombre-2' }, dir: { t: .93, 0: 'hombre-3', 1: 'hombre-4' }, abu: { t: .9, 0: 'hombre-5' }, pirata: { t: .86, 0: 'hombre-6' }, ninja: { t: 1.06, 0: 'hombre-7' },
+  angel: { t: 1.04, 0: 'nina-7' }, champinon: { t: 1.12, 0: 'nina-8' }, sandia: { t: .97, 0: 'nina-9' }, unicornio: { t: 1.08, 0: 'nina-10' }, chihuahua: { t: 1.16, 0: 'nina-11' },
+  gamer: { t: .93, 0: 'nina-12' }, helice: { t: 1, 0: 'nina-13' }, huevofrito: { t: .95, 0: 'nina-14' }, helado: { t: 1.06, 0: 'nina-15' },
+  nubeconlluvia: { t: .97, 0: 'mujer-7' }, pulpopegado: { t: 1.06, 0: 'mujer-8' }, marciano: { t: 1.14, 0: 'mujer-9' }, panda: { t: .92, 0: 'mujer-10' }, porciondepizza: { t: 1.02, 0: 'mujer-11' },
+  a: { t: .95, 0: 'hombre-8' }, astronauta: { t: 1.03, 0: 'hombre-9' }, eldesatascador: { t: .97, 0: 'hombre-10' }, caballerodecarton: { t: 1.06, 0: 'hombre-11' }, detective: { t: .94, 0: 'hombre-12' },
+  patojefe: { t: 1.14, 0: 'hombre-13' }, tiburon: { t: .88, 0: 'hombre-14' }, platano: { t: 1.08, 0: 'hombre-15' }, cabezatele: { t: 1, 0: 'hombre-16' }, robot: { t: .9, 0: 'hombre-17' },
+  vaquero: { t: .93, 0: 'hombre-18' }, vikingo: { t: .86, 0: 'hombre-19' }, vampiro: { t: .96, 0: 'hombre-20' }, momia: { t: .91, 0: 'hombre-21' }, bombero: { t: 1, 0: 'hombre-22' },
+  dragon: { t: .87, 0: 'hombre-23' }, fantasma: { t: 1.05, 0: 'hombre-24' }, cactus: { t: 1.02, 0: 'hombre-25' }, futbolista: { t: 1.1, 0: 'hombre-26' }
 };
 const META = 500; // monedas para que la estatua sea de oro
 
