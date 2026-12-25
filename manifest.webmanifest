@@ -1,0 +1,1 @@
+{ "name": "Goldtown", "short_name": "Goldtown", "lang": "es", "start_url": "./", "display": "fullscreen", "orientation": "portrait", "background_color": "#5a2a86", "theme_color": "#3a1a5e", "icons": [{ "src": "icono.png", "sizes": "512x512", "type": "image/png" }] }

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Goldtown</title>
+<meta name="claude:search" content="Goldtown, juego web en vertical para el celular. Un pueblo de bloques en 3D por el que Simo, vestido de rey, pasea, junta monedas de oro y habla con vecinos disfrazados que caminan por la calle. Dos historias jugables: El volcán de gelatina, con barca, rebotes y trineo, y La bola de nieve, subiendo una torre sin mirar al cielo cuando tiembla.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#3a1a5e">
+<link rel="icon" href="icono.png">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="lib/letra.css">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<main id="marco">
+  <canvas id="c" aria-label="Goldtown, el pueblo de Simo"></canvas>
+  <div id="globos" aria-live="polite"></div>
+  <div id="tapa"></div>
+  <div id="titulo" class="nada"></div>
+  <div id="rotulo" aria-live="polite"><span></span><strong></strong></div>
+  <div id="marca" class="nada"><i></i><span id="oro">0</span></div>
+  <div id="altura" class="nada"><i></i></div>
+  <div id="mando" class="nada">
+    <button id="salir" type="button">MÚSICA</button>
+    <div id="palanca" role="img" aria-label="Palanca para mover a Simo"><i></i></div>
+    <button id="hacer" type="button" class="nada">HABLAR</button>
+    <button id="salto" type="button" class="nada">SALTAR</button>
+  </div>
+  <div id="menu"><button id="jugar" type="button">JUGAR</button><button id="musica" type="button">MÚSICA</button></div>
+  <section id="fin" class="nada" role="dialog" aria-label="Fin de la historia">
+    <h2>¡Lo lograste!</h2><p class="premio"><i></i><span id="ganado">0</span></p><p id="cuento"></p>
+    <button id="volver" type="button">AL PUEBLO</button><button id="otra" type="button">OTRA VEZ</button>
+  </section>
+  <section id="disco" class="nada" role="dialog" aria-label="Elige música">
+    <h2>Elige música</h2>
+    <div id="temas"><button type="button">Plaza dorada</button><button type="button">Fiebre de lava</button><button type="button">Noche de nieve</button><button type="button">Sin música</button></div>
+    <button id="listo" type="button">LISTO</button>
+  </section>
+  <div id="telon" class="cerrado"></div>
+  <div id="aviso">Abriendo Goldtown…</div>
+</main>
+<div id="girar" class="nada">Pon el celular en vertical</div>
+<script src="lib/three.js"></script>
+<script src="piezas.js"></script>
+<script src="sonido.js"></script>
+<script src="pueblo.js"></script>
+<script src="volcan.js"></script>
+<script src="bola.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
