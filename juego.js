@@ -38,7 +38,7 @@ J.mapa = (x, z) => {
 };
 J.altura = k => { $('altura').classList.toggle('nada', k === null); if (k !== null) $('altura').firstElementChild.style.height = k * 100 + '%'; };
 J.tapa = k => { $('tapa').style.opacity = k; };
-const globos = {}; J.globo = (k, n, s) => { const g = globos[k] ??= (() => { const e = document.createElement('div'); e.className = 'globo'; e.append(document.createElement('b'), document.createElement('span')); $('globos').append(e); return { e }; })(); g.e.children[0].textContent = n; g.e.children[1].textContent = s; g.t = 3.6; };
+const globos = {}; J.globo = (k, n, s, seg = 3.6) => { const g = globos[k] ??= (() => { const e = document.createElement('div'); e.className = 'globo'; e.append(document.createElement('b'), document.createElement('span')); $('globos').append(e); return { e }; })(); g.e.children[0].textContent = n; g.e.children[1].textContent = s; g.t = seg; };
 function pintaGlobos(dt) { for (const q of [...pueblo.gente, pueblo.yo]) { const g = globos[q.k]; if (!g) continue; g.t -= dt; const p = pueblo.pant(q.x, (q.y || 0) + 7.4, q.z), si = J.modo === 'pueblo' && g.t > 0 && p.z < 1 && p.x > -40 && p.x < J.ancho + 40; g.e.classList.toggle('ver', si); if (si) { const w = g.e.offsetWidth / 2 + 8; g.e.style.transform = `translate(${Math.max(w, Math.min(J.ancho - w, p.x)) - w + 8}px,${Math.max(76, p.y - g.e.offsetHeight)}px)`; } } }
 const redonda = tex(64, 64, g => { const q = g.createRadialGradient(32, 32, 4, 32, 32, 31); q.addColorStop(0, 'rgba(40,0,20,.6)'); q.addColorStop(1, 'rgba(40,0,20,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 64); });
 J.sombraRedonda = P => { const m = new T.Mesh(new T.PlaneGeometry(4, 4), new T.MeshBasicMaterial({ map: redonda, transparent: true, depthWrite: false, toneMapped: false })); m.rotation.x = -V / 2; m.renderOrder = 3; P.add(m); return m; };
@@ -108,6 +108,6 @@ function bucle(ms) {
   cuadros++; if (real > 27 && real < 400) lentos++; if (cuadros === 90) { if (lentos > 45 && nitidez > .8) { nitidez = Math.max(.8, nitidez * .8); mide(); } else if (lentos > 45 && R.shadowMap.enabled) { R.shadowMap.enabled = false; escena.S.traverse(m => m.material && (m.material.needsUpdate = true)); } cuadros = lentos = 0; }
 }
 Object.assign(J, { avanza, dibuja, R, I, pueblo }); Object.defineProperty(J, 'hist', { get: () => hist }); // para las pruebas
-Sonido.trae(AUDIO_SIMO ? [...SIMO.toca.map((_, i) => `simo/toca-${i + 1}`), ...SIMO.volar.map((_, i) => `simo/juega-${i + 1}`)] : []); pintaOro(); pueblo.menu(true); mide();
+Sonido.trae([...Object.values(VOZ).flatMap(v => Object.values(v).filter(x => typeof x === 'string').map(x => 'vecinos/' + x)), ...(AUDIO_SIMO ? [...SIMO.toca.map((_, i) => `simo/toca-${i + 1}`), ...SIMO.volar.map((_, i) => `simo/juega-${i + 1}`)] : [])]); pintaOro(); pueblo.menu(true); mide();
 document.fonts.load('900 40px Montserrat').finally(() => { $('aviso').remove(); $('telon').classList.remove('cerrado'); requestAnimationFrame(bucle); });
 }

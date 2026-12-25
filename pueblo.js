@@ -2,12 +2,12 @@
 // Lo que dice cada vecino al tocarlo. n: nombre, g: lo agudo de su voz, casa: por dónde anda, l: sus frases
 const FRASES = {
   nina: { n: 'Nina', g: 1.35, casa: [2, 5], l: ['¡Hola, Simo! ¿Una carrera hasta el volcán?', 'Hoy soy abeja. Mañana, no sé.', 'Si el piso tiembla, tápate los ojos. ¡Va en serio!', '¡Vuela, Simo! ¡Hay aros de oro en el cielo!'] },
-  papa: { n: 'El panadero', g: .75, casa: [-10, -8], l: ['¿El volcán? Yo solo tiro ahí los postres que me salen mal…', '¡Pan calentito! Bueno… calentito de lava.', 'Quizás tiré demasiadas gelatinas. Quizás.', 'Hoy abracé mi horno dos veces.'] },
-  maestra: { n: 'La maestra', g: 1.15, casa: [10, -8], l: ['Tarea para hoy: no caer en la lava.', 'Mi pizarrón también flota. Lo probé.', 'Dos más dos son cuatro. Aunque tiemble.', 'Cuando tiembla, me amarro al pizarrón.'] },
-  dir: { n: 'El alcalde', g: .65, casa: [-6, 4], l: ['No son calzones. Es mi traje de gala.', '¡Mi estatua sería más elegante si fuera de oro!', 'Como alcalde, declaro que hoy no pasa nada. Creo.', 'Mi puerta navega muy bien, gracias por preguntar.'] },
+  papa: { n: 'El panadero', g: .75, casa: [-10, -8], l: ['¡Pan calentito! Bueno… calentito de lava.', 'Hoy abracé mi horno dos veces.', '¿El volcán? Yo solo tiro ahí los postres que me salen mal…', 'Quizás tiré demasiadas gelatinas. Quizás.'] },
+  maestra: { n: 'La maestra', g: 1.15, casa: [10, -8], l: ['Tarea para hoy: no caer en la lava.', 'Dos más dos son cuatro. Aunque tiemble.', 'Mi pizarrón también flota. Lo probé.', 'Cuando tiembla, me amarro al pizarrón.'] },
+  dir: { n: 'El alcalde', g: .65, casa: [-6, 4], l: ['No son calzones. Es mi traje de gala.', 'Como alcalde, declaro que hoy no pasa nada. Creo.', '¡Mi estatua sería más elegante si fuera de oro!', 'Mi puerta navega muy bien, gracias por preguntar.'] },
   abu: { n: 'El abuelo', g: .6, casa: [38, 1], l: ['Yo siempre llevo el flotador. Nunca se sabe.', '¡Mi bañera es el barco más rápido del pueblo!', 'En mis tiempos la lava era de limón.', 'Ven, nieto, que te cuento… ay, se me olvidó.'] },
-  mama: { n: 'Mamá', g: 1.2, casa: [-24, -6], l: ['¡Simo, la corona derecha!', '¿Ya merendaste? Hay gelatina. Mucha.', 'No vueles sin suéter.', 'Soy una piña muy orgullosa de su rey.'] },
-  sis: { n: 'La pingüina', g: 1.7, casa: [24, -5], l: ['¡Quiero que nieve!', 'Aquí nieva hasta en verano. ¡Lo mejor!', '¡Llévame volando! ¡Llévame!', 'La torre toca el cielo. ¿Y si tocas tú?'] },
+  mama: { n: 'Mamá', g: 1.2, casa: [-24, -6], l: ['¡Simo, la corona derecha!', 'No vueles sin suéter.', '¿Ya merendaste? Hay gelatina. Mucha.', 'Soy una piña muy orgullosa de su rey.'] },
+  sis: { n: 'La pingüina', g: 1.7, casa: [24, -5], l: ['¡Quiero que nieve!', '¡Llévame volando! ¡Llévame!', 'Aquí nieva hasta en verano. ¡Lo mejor!', 'La torre toca el cielo. ¿Y si tocas tú?'] },
   a: { n: 'El cocodrilo', g: .9, casa: [8, 9], l: ['Grrr… perdón, es la costumbre.', 'Este disfraz no tiene bolsillos.', '¿Has visto mis dientes? Se me caen al correr.', 'Con cien monedas me compro un lago.'] },
   astronauta: { n: 'El astronauta', g: .8, casa: [-60, -8], l: ['Vine a la Luna. Creo que me pasé de parada.', '¿Tú vuelas sin casco? ¡Qué valiente!'] },
   pirata: { n: 'El pirata', g: .7, casa: [46, 0], l: ['¡Arrr! Este lago es mío. Hasta la hora de comer.', 'Mi tesoro son tres monedas y un calcetín.'] },
@@ -37,7 +37,7 @@ const FRASES = {
   momia: { n: 'La momia', g: .75, casa: [76, -8], l: ['Se me acabó el papel del baño. ¿Por qué será?', 'Uuuh… me enredé.'] },
   marciano: { n: 'La marciana', g: 1.6, casa: [-80, -6], l: ['Blip blop. Eso es «qué guapo» en marciano.', 'En mi planeta la gelatina es sólida. Qué aburrido.'] },
   bombero: { n: 'El bombero', g: .75, casa: [86, -6], l: ['¿Apagar un volcán? Déjame buscar un vaso.', '¡Camión listo! ¡Manguera lista! ¿Dónde es?'] },
-  munecodenieve: { n: 'La muñeca de nieve', g: 1.3, casa: [30, -4], l: ['Aquí al lado de la torre se está fresquito.', 'No me abraces mucho, que me derrito.'] },
+  munecodenieve: { n: 'La muñeca de nieve', g: 1.3, casa: [30, -4], l: ['No me abraces mucho, que me derrito.', 'Aquí al lado de la torre se está fresquito.'] },
   dragon: { n: 'El dragón', g: .6, casa: [58, 62], l: ['Escupo fuego. Bueno, picante.', 'Vigilo el castillo de Simo. ¿Eres tú? Pasa.'] },
   fantasma: { n: 'El fantasma', g: 1, casa: [-60, 38], l: ['¡Buuu! ¿Te asusté? ¿Un poquito?', 'Debajo de la sábana hay otra sábana.'] },
   unicornio: { n: 'La unicornia', g: 1.7, casa: [-64, 18], l: ['¡Mi cuerno pincha globos!', 'Todo es mejor con purpurina.'] },
@@ -47,6 +47,12 @@ const FRASES = {
   cactus: { n: 'El cactus', g: .9, casa: [-74, 6], l: ['¿Un abrazo? Nadie quiere nunca…', 'Bebo agua una vez al mes.'] },
   futbolista: { n: 'El futbolista', g: 1, casa: [-42, 50], l: ['¡Pásala, Simo! ¡Pásala!', 'Marqué un gol. En mi portería, pero gol.'] },
   chihuahua: { n: 'Tamal', g: 2, casa: [-36, 54], l: ['¡Guau! No tiemblo de frío. Tiemblo de flow.', '¡Guau, guau! La pelota es mía.'] }
+};
+// Las frases que tienen voz grabada (voz/vecinos/). t: tono de cada vecino; 0, 1, 2…: qué frase de su lista y qué audio
+const VOZ = {
+  nina: { t: 1, 0: 'nina-1', 1: 'nina-2' }, sis: { t: 1.1, 0: 'nina-3', 1: 'nina-4' }, diablillo: { t: .94, 0: 'nina-5' }, gatito: { t: 1.14, 0: 'nina-6' },
+  maestra: { t: 1, 0: 'mujer-1', 1: 'mujer-2' }, mama: { t: .94, 0: 'mujer-3', 1: 'mujer-4' }, chef: { t: 1.05, 0: 'mujer-5' }, munecodenieve: { t: 1.1, 0: 'mujer-6' },
+  papa: { t: 1, 0: 'hombre-1', 1: 'hombre-2' }, dir: { t: .93, 0: 'hombre-3', 1: 'hombre-4' }, abu: { t: .9, 0: 'hombre-5' }, pirata: { t: .86, 0: 'hombre-6' }, ninja: { t: 1.06, 0: 'hombre-7' }
 };
 const META = 500; // monedas para que la estatua sea de oro
 
@@ -141,10 +147,10 @@ function Pueblo() {
   const cam = new T.PerspectiveCamera(52, .5, .5, 280), ojo = new T.Vector3(0, 11, 28), a3 = new T.Vector3(); let t = 0, menu = true, accion = null, sale = 0, sinMar = 0;
   const PUERTAS = [{ x: 0, z: -16.6, r: 3.6, id: 'volcan', t: 'El volcán de gelatina' }, { x: tx, z: -8.6, r: 4, id: 'bola', t: 'La bola de nieve' }];
   const yo = { k: 'simo', get x() { return P.x; }, get z() { return P.z; }, get y() { return P.y; } };
-  function habla(q, txt) { q.dice = 3.6; q.espera = 3.8; q.meta = null; J.globo(q.k, FRASES[q.k].n, txt); Sonido.habla(FRASES[q.k].g); }
+  function habla(q, txt, i) { const v = VOZ[q.k], d = v && v[i] ? Sonido.voz('vecinos/' + v[i], v.t) : 0; q.dice = Math.max(3.6, d + .5); q.espera = q.dice + .2; q.meta = null; J.globo(q.k, FRASES[q.k].n, txt, q.dice); if (!d) Sonido.habla(FRASES[q.k].g); }
   function charla(q) {
     if (Math.hypot(q.x - P.x, q.z - P.z, P.y) > 13) { habla(q, P.y > 6 ? '¡Simo está volando! ¡Baja a saludar!' : '¡Acércate, que no te oigo!'); return; }
-    const l = FRASES[q.k].l; habla(q, l[q.n++ % l.length]); mood(q.g, 'joy'); q.sal = 2.5;
+    const l = FRASES[q.k].l, i = q.n++ % l.length; habla(q, l[i], i); mood(q.g, 'joy'); q.sal = 2.5;
     if (!q.prem) { q.prem = true; J.gana(3); chi.suelta(q.x, 5, q.z, 14); Sonido.moneda(); }
   }
   const pant = (x, y, z) => { a3.set(x, y, z).project(cam); return { x: (a3.x + 1) / 2 * J.ancho, y: (1 - a3.y) / 2 * J.alto, z: a3.z }; };

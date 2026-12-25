@@ -15,7 +15,7 @@ Juego web en vertical para el celular. Simo pasea y vuela por Goldtown, junta mo
 | `trajes.js` | Los disfraces de los vecinos nuevos |
 | `pueblo.js` | El pueblo, los vecinos que caminan y **sus frases** (`FRASES`, al principio) |
 | `volcan.js`, `bola.js` | Las dos historias jugables |
-| `sonido.js` | Música y efectos; `voz/` son trozos de la locución de los videos |
+| `sonido.js` | Música y efectos; `voz/` son trozos de la locución de los videos y `voz/vecinos/`, las frases grabadas de los vecinos (`VOZ`, en `pueblo.js`) |
 | `juego.js` | Mando, menús, **lo que dice Simo** (`SIMO` y `AUDIO_SIMO`), monedas guardadas y paso entre escenas |
 | `lib/` | Three.js 0.188 (MIT) y la letra Montserrat (OFL) |
 

@@ -1,6 +1,6 @@
 // Goldtown: música y efectos hechos con el propio navegador, y la voz de las películas
 const Sonido = (() => {
-  let ac, salida, gm, gs, gv, ruido, tema = -1, elegido = 0, paso = 0, prox = 0, listo = false; const voces = {}, crudo = {};
+  let ac, salida, gm, gs, gv, ruido, tema = -1, elegido = 0, paso = 0, prox = 0, listo = false, hablando = null; const voces = {}, crudo = {};
   const VOCES = ['bola', 'vidrio', 'menosyo', 'nomires', 'volcan', 'bum', 'barcas', 'simo', 'silencio', 'gelatina', 'trineo', 'cenamos', 'zapato'];
   const f = n => 440 * 2 ** ((n - 69) / 12);
   // cada tema: pulsos por minuto, bajo (un compás por número), acorde, melodía en corcheas (0 = silencio)
@@ -39,7 +39,7 @@ const Sonido = (() => {
     pausa(si) { if (listo) si ? ac.suspend() : ac.resume(); },
     toca(i) { tema = i; paso = 0; }, elige(i) { elegido = i; if (i < 3) S.toca(i); }, get elegido() { return elegido; },
     sitio(i) { if (i !== tema) S.toca(i); }, // el tema de cada historia
-    voz(n) { if (!listo || !voces[n]) return 0; const s = ac.createBufferSource(); s.buffer = voces[n]; s.connect(gv); s.start(); const t = ac.currentTime, d = s.buffer.duration; gm.gain.cancelScheduledValues(t); gm.gain.setTargetAtTime(.22, t, .05); gm.gain.setTargetAtTime(.75, t + d, .3); return d; },
+    voz(n, tono = 1) { if (!listo || !voces[n]) return 0; if (hablando) try { hablando.stop(); } catch {} const s = hablando = ac.createBufferSource(); s.buffer = voces[n]; s.playbackRate.value = tono; s.connect(gv); s.start(); const t = ac.currentTime, d = s.buffer.duration / tono; gm.gain.cancelScheduledValues(t); gm.gain.setTargetAtTime(.22, t, .05); gm.gain.setTargetAtTime(.75, t + d, .3); return d; },
     moneda() { barre(988, 990, .08, .12, 'square'); barre(1319, 1322, .28, .12, 'square', .07); },
     salto() { barre(260, 640, .2, .2, 'triangle'); }, paso() { soplo(.05, .1, 900); },
     boing(k = 1) { barre(130 * k, 520 * k, .16, .35, 'triangle'); barre(520 * k, 170 * k, .32, .3, 'triangle', .15); },
@@ -47,7 +47,7 @@ const Sonido = (() => {
     bum() { soplo(1.6, .9, 240); barre(110, 28, 1.2, .7); }, tiembla(d = 1) { soplo(d, .55, 130); barre(46, 38, d, .4, 'sawtooth'); },
     toc() { barre(1500, 1250, .16, .4); barre(3100, 2900, .35, .16); }, peldano() { barre(420, 330, .05, .13, 'square'); },
     boton() { barre(520, 780, .09, .2, 'triangle'); }, chof() { soplo(.3, .35, 1400); },
-    habla(g = 1) { for (let i = 0; i < 5; i++) barre((330 + Math.random() * 190) * g, (300 + Math.random() * 170) * g, .07, .13, 'square', i * .085); },
+    habla(g = 1) { if (hablando) try { hablando.stop(); } catch {} for (let i = 0; i < 5; i++) barre((330 + Math.random() * 190) * g, (300 + Math.random() * 170) * g, .07, .13, 'square', i * .085); },
     vuelo() { barre(180, 1100, .55, .22, 'triangle'); soplo(.6, .25, 900, 'bandpass'); }, aro() { [72, 76, 79, 84].forEach((n, i) => barre(f(n), f(n) * 1.004, .25, .13, 'triangle', i * .055)); }, pase() { barre(240, 90, .12, .35, 'triangle'); soplo(.06, .2, 1200); },
     gana() { [60, 64, 67, 72, 76, 79, 84].forEach((n, i) => barre(f(n), f(n) * 1.003, .35, .16, 'square', i * .09)); }
   };
