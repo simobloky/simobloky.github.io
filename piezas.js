@@ -121,7 +121,9 @@ const PINTA = new T.MeshStandardMaterial({ vertexColors: true, roughness: .78 })
 const BRILLA = new T.MeshBasicMaterial({ vertexColors: true, toneMapped: false });
 // Junta las cajitas de cada parte en una sola malla, para que el celular dibuje mucho menos.
 // «partes» son los grupos que se tienen que seguir moviendo por separado.
-function funde(raiz, partes = []) {
+// «celda» parte lo que no se mueve en cuadros de ese tamaño, para no dibujar lo que queda fuera de la pantalla.
+const _pc = new T.Vector3();
+function funde(raiz, partes = [], celda = 0) {
   raiz.updateMatrixWorld(true);
   const fijos = new Set([raiz, ...partes]), montones = new Map(), fuera = [];
   raiz.traverse(m => {
@@ -130,7 +132,7 @@ function funde(raiz, partes = []) {
     if (!ver) { fuera.push(m); return; }
     const q = m.material, liso = !q.transparent && !q.map && !q.userData.propio && q !== GOLD;
     const mat = liso && q.isMeshBasicMaterial ? BRILLA : liso && q.isMeshStandardMaterial && !q.emissiveMap && q !== LAVA && q !== LHOT ? PINTA : q;
-    const k = ancla.uuid + mat.uuid; if (!montones.has(k)) montones.set(k, { ancla, mat, l: [] }); montones.get(k).l.push(m);
+    let k = ancla.uuid + mat.uuid; if (celda) { m.geometry.boundingSphere || m.geometry.computeBoundingSphere(); _pc.copy(m.geometry.boundingSphere.center).applyMatrix4(m.matrixWorld); if (m.geometry.boundingSphere.radius < celda) k += [Math.floor(_pc.x / celda), Math.floor(_pc.z / celda)]; } if (!montones.has(k)) montones.set(k, { ancla, mat, l: [] }); montones.get(k).l.push(m);
   });
   for (const { ancla, mat, l } of montones.values()) {
     if (l.length < 2 && mat === l[0].material) continue;
@@ -152,6 +154,8 @@ function persona(P, k, x = 0, z = 0, ry = 0, m = 'joy') {
   const g = k === 'simo' ? me(P, x, z, ry, m) : k === 'dir' ? dirx(P, x, z, ry, m) : vec(P, k, x, z, ry, m);
   const { U, h, arms: A, legs } = g.userData; funde(g, [U, h, ...A, ...legs]); g.userData.k = k; return g;
 }
+// El paso del pez: una mano tapa los ojos y la otra ondula al frente
+function baila(g, t) { const { legs, arms: A, U, h } = g.userData, b = Math.abs(Math.sin(t * 6)); U.position.y = 1.9 - b * .12; U.rotation.x = .14; h.rotation.x = .22; legs[0].rotation.x = -.3 * b; legs[1].rotation.x = .25 * b; A[1].rotation.set(-2.35, 0, -.55); A[0].rotation.set(-1.5 + Math.sin(t * 12) * .28, Math.cos(t * 12) * .35, 0); }
 const giraA = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
 const suave = (v, dt) => 1 - Math.exp(-v * dt);
 // Posturas

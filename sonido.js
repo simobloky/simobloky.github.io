@@ -34,7 +34,8 @@ const Sonido = (() => {
       for (const n of VOCES) Promise.resolve(crudo[n]).then(b => b && ac.decodeAudioData(b)).then(b => { if (b) voces[n] = b; }).catch(() => {});
       ac.resume(); setInterval(late, 90);
     },
-    trae() { for (const n of VOCES) crudo[n] = fetch(`voz/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); },
+    mide: n => voces[n]?.duration || 0,
+    trae(mas = []) { VOCES.push(...mas); for (const n of VOCES) crudo[n] = fetch(`voz/${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); },
     pausa(si) { if (listo) si ? ac.suspend() : ac.resume(); },
     toca(i) { tema = i; paso = 0; }, elige(i) { elegido = i; if (i < 3) S.toca(i); }, get elegido() { return elegido; },
     sitio(i) { if (i !== tema) S.toca(i); }, // el tema de cada historia
@@ -47,6 +48,7 @@ const Sonido = (() => {
     toc() { barre(1500, 1250, .16, .4); barre(3100, 2900, .35, .16); }, peldano() { barre(420, 330, .05, .13, 'square'); },
     boton() { barre(520, 780, .09, .2, 'triangle'); }, chof() { soplo(.3, .35, 1400); },
     habla(g = 1) { for (let i = 0; i < 5; i++) barre((330 + Math.random() * 190) * g, (300 + Math.random() * 170) * g, .07, .13, 'square', i * .085); },
+    vuelo() { barre(180, 1100, .55, .22, 'triangle'); soplo(.6, .25, 900, 'bandpass'); }, aro() { [72, 76, 79, 84].forEach((n, i) => barre(f(n), f(n) * 1.004, .25, .13, 'triangle', i * .055)); }, pase() { barre(240, 90, .12, .35, 'triangle'); soplo(.06, .2, 1200); },
     gana() { [60, 64, 67, 72, 76, 79, 84].forEach((n, i) => barre(f(n), f(n) * 1.003, .35, .16, 'square', i * .09)); }
   };
   return S;
